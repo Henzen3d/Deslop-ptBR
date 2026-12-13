@@ -1,0 +1,128 @@
+{
+  "semente": 42,
+  "rotulo_a": "v1.1.0",
+  "rotulo_b": "v1.2.0",
+  "n_pares": 30,
+  "pares": {
+    "cronica-01": {
+      "1": "b",
+      "2": "a"
+    },
+    "cronica-02": {
+      "1": "a",
+      "2": "b"
+    },
+    "cronica-03": {
+      "1": "a",
+      "2": "b"
+    },
+    "cronica-04": {
+      "1": "a",
+      "2": "b"
+    },
+    "cronica-08": {
+      "1": "b",
+      "2": "a"
+    },
+    "jornalistico-01": {
+      "1": "b",
+      "2": "a"
+    },
+    "jornalistico-02": {
+      "1": "b",
+      "2": "a"
+    },
+    "jornalistico-03": {
+      "1": "a",
+      "2": "b"
+    },
+    "jornalistico-04": {
+      "1": "a",
+      "2": "b"
+    },
+    "jornalistico-08": {
+      "1": "a",
+      "2": "b"
+    },
+    "corporativo_informal-01": {
+      "1": "a",
+      "2": "b"
+    },
+    "corporativo_informal-02": {
+      "1": "b",
+      "2": "a"
+    },
+    "corporativo_informal-03": {
+      "1": "a",
+      "2": "b"
+    },
+    "corporativo_informal-04": {
+      "1": "a",
+      "2": "b"
+    },
+    "corporativo_informal-08": {
+      "1": "b",
+      "2": "a"
+    },
+    "didatico-01": {
+      "1": "b",
+      "2": "a"
+    },
+    "didatico-02": {
+      "1": "a",
+      "2": "b"
+    },
+    "didatico-03": {
+      "1": "b",
+      "2": "a"
+    },
+    "didatico-04": {
+      "1": "b",
+      "2": "a"
+    },
+    "didatico-08": {
+      "1": "a",
+      "2": "b"
+    },
+    "rede_social-01": {
+      "1": "b",
+      "2": "a"
+    },
+    "rede_social-02": {
+      "1": "b",
+      "2": "a"
+    },
+    "rede_social-03": {
+      "1": "a",
+      "2": "b"
+    },
+    "rede_social-04": {
+      "1": "a",
+      "2": "b"
+    },
+    "rede_social-08": {
+      "1": "b",
+      "2": "a"
+    },
+    "juridico_esclarecido-01": {
+      "1": "a",
+      "2": "b"
+    },
+    "juridico_esclarecido-02": {
+      "1": "a",
+      "2": "b"
+    },
+    "juridico_esclarecido-03": {
+      "1": "a",
+      "2": "b"
+    },
+    "juridico_esclarecido-04": {
+      "1": "b",
+      "2": "a"
+    },
+    "juridico_esclarecido-08": {
+      "1": "b",
+      "2": "a"
+    }
+  }
+}

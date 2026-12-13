@@ -17,3 +17,4 @@ Ao redigir, resumir ou revisar qualquer texto em prosa ou documentação em Port
 6. **Sem Contraste Binário Vazio:** Não use *"Não é sobre X, é sobre Y"*. Diga o que é diretamente.
 7. **Sem Anglicismos Crassos:** Não use *"mergulhar em"* (*delve*), *"tapeçaria"* (*tapestry*), *"alavancar"* (*leverage*) ou *"orquestrar"* sem necessidade estrita.
 8. **Proteção a Código:** NUNCA altere blocos de código, comandos de terminal, tabelas, identificadores de variáveis ou URLs ao revisar markdown.
+9. **Perfis Contrastivos:** Ao purificar por perfil de voz (`cronica`, `jornalistico`, `corporativo_informal`, `didatico`, `rede_social`, `juridico_esclarecido`), consulte `references/06-exemplos-contrastivos-pre2021.md` ou passe `--perfil <slug>` ao `scripts/cleanse_ptbr.py`.

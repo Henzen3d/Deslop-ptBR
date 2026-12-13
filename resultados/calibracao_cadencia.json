@@ -1,0 +1,10 @@
+{
+  "auroc": 0.9722,
+  "cv_humano_p25": 0.4732,
+  "cv_llm_p75": 0.2985,
+  "n_humanos": 210,
+  "n_llm": 205,
+  "media_cv_humano": 0.5919,
+  "media_cv_llm": 0.2552,
+  "decisao": "manter"
+}

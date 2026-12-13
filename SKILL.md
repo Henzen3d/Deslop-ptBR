@@ -7,7 +7,7 @@ description: |
   Use quando o usuário pedir para "humanizar", "deslopar", "tirar cara de ChatGPT",
   "remover clichês de IA", "auditar vícios de IA" ou escrever do zero com voz autêntica em PT-BR.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   language: "pt-BR"
   license: "MIT"
   category: "writing-and-editorial"
@@ -62,7 +62,8 @@ Identifique o modo a partir da instrução do usuário (padrão: `modo_edicao`):
   - Altera apenas os parágrafos com problemas no arquivo original. Não toca em código, tabelas, identificadores ou frontmatter.
 - **`modo_criacao`:**
   - Acionado quando o usuário pede para redigir um texto do zero em português.
-  - Escreve diretamente em PT-BR usando o catálogo de padrões como filtro rigoroso de saída (sem aberturas genéricas, sem gerundismo, sem conclusões vazias).
+  - Escreve diretamente em PT-BR usando o catálogo de padrões como filtro rigoroso de saída (sem aberturas genéricas, sem gerundismo, sem conclusões vazias, sem listas numeradas e sem travessões pareados na mesma frase).
+  - Obedece à Trava Factual com rigor literal: preserva com a grafia exata e contígua todos os fatos, termos em inglês/latim (sem traduzir), expressões, unidades após numerais e algarismos do pedido (sem inserir aspas ou verbos separando termos compostos), e nunca inventa números ou exemplos numéricos adicionais.
 
 ---
 
@@ -86,15 +87,21 @@ Identifique o modo a partir da instrução do usuário (padrão: `modo_edicao`):
 ## 4. Purificação com Modelo Rival (Rival Model Cleanse)
 
 Um modelo é cego ao próprio sotaque. Por isso, a purificação de rascunhos longos deve ser delegada a uma família rival:
-- Se você é **Claude**: chame `python scripts/cleanse_ptbr.py draft.md` (roteia para `codex exec` / GPT).
-- Se você é **GPT / Codex**: execute com `--escritor gpt` (roteia para `claude -p`).
+- Se você é **Claude**: chame `python scripts/cleanse_ptbr.py draft.md --perfil <perfil>` (roteia para `codex exec` / GPT).
+- Se você é **GPT / Codex**: execute com `--escritor gpt --perfil <perfil>` (roteia para `claude -p`).
 - O script separa a resposta: texto limpo vai para o STDOUT e as notas vão para o STDERR.
+- Quando `--perfil` é informado, `cleanse_ptbr.py` injeta o bloco correspondente de `references/06-exemplos-contrastivos-pre2021.md` antes de `TEXTO A EDITAR:` como referência exclusiva de ritmo e voz.
+
+### Amostragem por Plataforma
+- **CLIs comerciais (`claude -p`, `codex exec`):** não expõem `min_p`, e modelos com raciocínio costumam fixar `temperature`. O ganho vem do prompt contrastivo, do `--perfil` e da troca de família.
+- **APIs comerciais:** use `temperature` entre `0.75` e `0.90` quando o modelo aceitar (a Anthropic exige `temperature=1.0` com *extended thinking* ligado) e `frequency_penalty` no máximo `0.2` (valores altos empurram o modelo para sinônimos rebuscados).
+- **Ollama e `llama.cpp`:** `temperature 0.80`, `min_p 0.06` a `0.10`, `top_p 0.95`, `repeat_penalty 1.05`. No Ollama, `/v1/chat/completions` ignora `min_p`; defina no `Modelfile` ou use `/api/chat` com `options`.
 
 ---
 
 ## 5. Seleção do Perfil de Voz
 
-Se o usuário especificar ou o contexto demandar, adote um dos perfis calibrados (consulte `references/04-perfis-de-voz.md`):
+Se o usuário especificar ou o contexto demandar, passe `--perfil <slug>` ao `cleanse_ptbr.py` ou adote um dos perfis calibrados (consulte `references/04-perfis-de-voz.md` e os blocos contrastivos em `references/06-exemplos-contrastivos-pre2021.md`):
 - `crônica` (coloquialidade culta, ironia leve, reflexão)
 - `jornalístico` (SVO direto, fatos, dados, zero adjetivos vazios)
 - `acadêmico` (rigor técnico sem oficialês fóssil)
@@ -119,3 +126,4 @@ Para aprofundar regras, exceções e tabelas detalhadas, leia:
 - `references/03-tabela-substituicoes.md` — Dicionário de Tiers 1A, 1B, 2 e 3.
 - `references/04-perfis-de-voz.md` — Diretrizes completas dos 13 perfis brasileiros.
 - `references/05-exemplos-antes-depois.md` — Estudos de caso de reescrita real.
+- `references/06-exemplos-contrastivos-pre2021.md` — Pares contrastivos pré-2021 por perfil de voz (injetados via `--perfil`).

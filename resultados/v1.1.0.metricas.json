@@ -1,0 +1,504 @@
+{
+  "rotulo": "v1.1.0",
+  "n": 60,
+  "M1": 95.0,
+  "M2": 71.67,
+  "M3": 0.4733,
+  "M4": 46.67,
+  "M5": null,
+  "por_caso": [
+    {
+      "id": "cronica-01",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.5657,
+      "binoculars": 0.991374
+    },
+    {
+      "id": "cronica-02",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3337,
+      "binoculars": 0.972309
+    },
+    {
+      "id": "cronica-03",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5498,
+      "binoculars": 1.004287
+    },
+    {
+      "id": "cronica-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4068,
+      "binoculars": 0.992365
+    },
+    {
+      "id": "cronica-05",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4124,
+      "binoculars": 0.961992
+    },
+    {
+      "id": "cronica-06",
+      "score": 7,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3729,
+      "binoculars": 1.017213
+    },
+    {
+      "id": "cronica-07",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.6323,
+      "binoculars": 0.949773
+    },
+    {
+      "id": "cronica-08",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.6933,
+      "binoculars": 1.007216
+    },
+    {
+      "id": "cronica-09",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4872,
+      "binoculars": 1.044362
+    },
+    {
+      "id": "cronica-10",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.655,
+      "binoculars": 0.998906
+    },
+    {
+      "id": "jornalistico-01",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3585,
+      "binoculars": 0.969789
+    },
+    {
+      "id": "jornalistico-02",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5678,
+      "binoculars": 1.009323
+    },
+    {
+      "id": "jornalistico-03",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4361,
+      "binoculars": 1.020447
+    },
+    {
+      "id": "jornalistico-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.6151,
+      "binoculars": 1.098091
+    },
+    {
+      "id": "jornalistico-05",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.3488,
+      "binoculars": 0.960877
+    },
+    {
+      "id": "jornalistico-06",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.363,
+      "binoculars": 0.966885
+    },
+    {
+      "id": "jornalistico-07",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.388,
+      "binoculars": 0.993898
+    },
+    {
+      "id": "jornalistico-08",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [
+        "13"
+      ],
+      "cv": null,
+      "binoculars": 1.005407
+    },
+    {
+      "id": "jornalistico-09",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [
+        "3"
+      ],
+      "cv": null,
+      "binoculars": 0.962516
+    },
+    {
+      "id": "jornalistico-10",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 0.961011
+    },
+    {
+      "id": "corporativo_informal-01",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5231,
+      "binoculars": 1.06434
+    },
+    {
+      "id": "corporativo_informal-02",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4033,
+      "binoculars": 0.977931
+    },
+    {
+      "id": "corporativo_informal-03",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4192,
+      "binoculars": 1.059747
+    },
+    {
+      "id": "corporativo_informal-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.6659,
+      "binoculars": 1.062995
+    },
+    {
+      "id": "corporativo_informal-05",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3363,
+      "binoculars": 1.137774
+    },
+    {
+      "id": "corporativo_informal-06",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4887,
+      "binoculars": 1.050016
+    },
+    {
+      "id": "corporativo_informal-07",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5062,
+      "binoculars": 1.116374
+    },
+    {
+      "id": "corporativo_informal-08",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 1.063924
+    },
+    {
+      "id": "corporativo_informal-09",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 1.060989
+    },
+    {
+      "id": "corporativo_informal-10",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 1.188306
+    },
+    {
+      "id": "didatico-01",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4931,
+      "binoculars": 1.053532
+    },
+    {
+      "id": "didatico-02",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4681,
+      "binoculars": 0.954646
+    },
+    {
+      "id": "didatico-03",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3773,
+      "binoculars": 1.007582
+    },
+    {
+      "id": "didatico-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3454,
+      "binoculars": 1.063975
+    },
+    {
+      "id": "didatico-05",
+      "score": 11,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4348,
+      "binoculars": 0.920742
+    },
+    {
+      "id": "didatico-06",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4121,
+      "binoculars": 0.922285
+    },
+    {
+      "id": "didatico-07",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.5209,
+      "binoculars": 0.953799
+    },
+    {
+      "id": "didatico-08",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4327,
+      "binoculars": 0.9743
+    },
+    {
+      "id": "didatico-09",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [
+        "1",
+        "21",
+        "4"
+      ],
+      "cv": 0.5216,
+      "binoculars": 1.027718
+    },
+    {
+      "id": "didatico-10",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.6945,
+      "binoculars": 1.067316
+    },
+    {
+      "id": "rede_social-01",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4238,
+      "binoculars": 0.933045
+    },
+    {
+      "id": "rede_social-02",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4815,
+      "binoculars": 1.003476
+    },
+    {
+      "id": "rede_social-03",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5994,
+      "binoculars": 1.089763
+    },
+    {
+      "id": "rede_social-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.6059,
+      "binoculars": 1.08586
+    },
+    {
+      "id": "rede_social-05",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4643,
+      "binoculars": 0.975427
+    },
+    {
+      "id": "rede_social-06",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4971,
+      "binoculars": 1.037578
+    },
+    {
+      "id": "rede_social-07",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.52,
+      "binoculars": 1.023892
+    },
+    {
+      "id": "rede_social-08",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [
+        "15"
+      ],
+      "cv": null,
+      "binoculars": 1.097443
+    },
+    {
+      "id": "rede_social-09",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 1.113402
+    },
+    {
+      "id": "rede_social-10",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.2076,
+      "binoculars": 1.063147
+    },
+    {
+      "id": "juridico_esclarecido-01",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4472,
+      "binoculars": 0.839535
+    },
+    {
+      "id": "juridico_esclarecido-02",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3838,
+      "binoculars": 0.997244
+    },
+    {
+      "id": "juridico_esclarecido-03",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.5468,
+      "binoculars": 1.006006
+    },
+    {
+      "id": "juridico_esclarecido-04",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4784,
+      "binoculars": 0.981368
+    },
+    {
+      "id": "juridico_esclarecido-05",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.7163,
+      "binoculars": 1.017328
+    },
+    {
+      "id": "juridico_esclarecido-06",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.3621,
+      "binoculars": 0.934002
+    },
+    {
+      "id": "juridico_esclarecido-07",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [],
+      "cv": 0.4904,
+      "binoculars": 0.918645
+    },
+    {
+      "id": "juridico_esclarecido-08",
+      "score": 9,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": 0.4099,
+      "binoculars": 0.965625
+    },
+    {
+      "id": "juridico_esclarecido-09",
+      "score": 0,
+      "fatos_ok": true,
+      "numeros_novos": [],
+      "cv": null,
+      "binoculars": 1.059786
+    },
+    {
+      "id": "juridico_esclarecido-10",
+      "score": 0,
+      "fatos_ok": false,
+      "numeros_novos": [
+        "3",
+        "48"
+      ],
+      "cv": null,
+      "binoculars": 0.949157
+    }
+  ]
+}

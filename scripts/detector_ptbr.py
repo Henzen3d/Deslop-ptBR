@@ -9,11 +9,12 @@ com linha/trecho e sugestão de correção, e atua como build gate em CI/CD.
 Zero dependências externas (apenas biblioteca padrão do Python).
 """
 
-import sys
-import re
 import argparse
-import json
 import html
+import json
+import re
+import statistics
+import sys
 from pathlib import Path
 
 # Configura suporte a UTF-8 no console do Windows sem estourar UnicodeEncodeError
@@ -95,6 +96,112 @@ def strip_code_blocks(text: str) -> str:
     text = re.sub(r"```[\s\S]*?```", replace_with_newlines, text)
     text = re.sub(r"`[^`\n]+`", " isto ", text)
     return normalise_typography(text)
+
+
+# Calibrado em resultados/calibracao_cadencia.json (AUROC=0.9722, n_humanos=210, n_llm=205)
+CV_HUMANO_P25 = 0.4732
+
+ABREVIACOES = {
+    "sr", "sra", "srta", "dr", "dra", "prof", "profa", "art", "arts", "inc",
+    "pág", "pag", "p", "pp", "ex", "etc", "nº", "n", "vol", "cap", "fig",
+    "obs", "av", "ltda", "cia", "jan", "fev", "mar", "abr", "jun", "jul",
+    "ago", "set", "out", "nov", "dez", "vs", "e.g", "i.e", "s.a",
+}
+
+_SENTINEL_DOT = "\uE000"
+_ABBR_PATTERN = re.compile(
+    r"(?<![A-Za-zÀ-ÿ0-9])("
+    + "|".join(re.escape(a) for a in sorted(ABREVIACOES, key=len, reverse=True))
+    + r")\.",
+    flags=re.IGNORECASE,
+)
+
+
+def prose_paragraphs(text: str, is_markdown: bool = False) -> list[str]:
+    """Extrai paragrafos de prosa do texto bruto sem passar por markdown_prose()."""
+    cleaned = re.sub(r"\A---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)", "\n", text)
+    cleaned = re.sub(r"```[\s\S]*?```", "\n", cleaned)
+    cleaned = re.sub(r"~~~[\s\S]*?~~~", "\n", cleaned)
+    cleaned = re.sub(r"<!--[\s\S]*?-->", "\n", cleaned)
+
+    paragraphs: list[str] = []
+    current: list[str] = []
+
+    def flush() -> None:
+        if current:
+            paragraphs.append(" ".join(current))
+            current.clear()
+
+    for raw_line in cleaned.splitlines():
+        line = raw_line.strip()
+        if not line:
+            flush()
+            continue
+        if re.match(r"^(?:#|[-*+](?:\s|$)|[-*_]{3,}\s*$|\d+\.(?:\s|$)|>|\|)", line):
+            flush()
+            continue
+        if re.match(r"^(?:<[^>]+>\s*)+$", line):
+            flush()
+            continue
+        current.append(line)
+
+    flush()
+    return paragraphs
+
+
+def split_sentences(paragraph: str) -> list[str]:
+    """Segmenta um paragrafo em frases protegendo abreviacoes, decimais e URLs/e-mails."""
+    def _protect_dots(match: re.Match) -> str:
+        token = match.group(0)
+        core = token.rstrip(".!?…,:;)]\"'”")
+        suffix = token[len(core):]
+        return core.replace(".", _SENTINEL_DOT) + suffix
+
+    protected = re.sub(r"(?:https?://|www\.)\S+", _protect_dots, paragraph)
+    protected = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", _protect_dots, protected)
+    protected = re.sub(r"(?<=\d)\.(?=\d)", _SENTINEL_DOT, protected)
+    protected = _ABBR_PATTERN.sub(lambda m: m.group(1) + _SENTINEL_DOT, protected)
+
+    parts = re.split(r'(?<=[.!?…])["\'”)\]]*\s+(?=[A-ZÀ-Ú0-9"“(])', protected.strip())
+    sentences = []
+    for part in parts:
+        restored = part.replace(_SENTINEL_DOT, ".").strip()
+        if restored:
+            sentences.append(restored)
+    return sentences
+
+
+def analyze_cadence(text: str, is_markdown: bool = False) -> dict:
+    """Analisa a variabilidade de extensao de frases (cadencia) na prosa."""
+    paragraphs = prose_paragraphs(text, is_markdown=is_markdown)
+    sentences = [s for p in paragraphs for s in split_sentences(p)]
+    word_counts = [len(s.split()) for s in sentences if len(s.split()) >= 3]
+    n = len(word_counts)
+
+    if n < 8:
+        return {
+            "aplicavel": False,
+            "n_sentencas": n,
+            "media": None,
+            "desvio": None,
+            "cv": None,
+            "frase_curta_apos_longa": None,
+        }
+
+    media = statistics.mean(word_counts)
+    desvio = statistics.stdev(word_counts)
+    cv = (desvio / media) if media > 0 else 0.0
+    frase_curta_apos_longa = any(
+        word_counts[i] >= 18 and word_counts[i + 1] <= 7 for i in range(n - 1)
+    )
+    return {
+        "aplicavel": True,
+        "n_sentencas": n,
+        "media": round(media, 4),
+        "desvio": round(desvio, 4),
+        "cv": round(cv, 4),
+        "frase_curta_apos_longa": frase_curta_apos_longa,
+    }
 
 
 # Definição dos Padrões e Regras de Detecção
@@ -449,6 +556,7 @@ def main():
     parser.add_argument("--allow-proof", action="store_true", help="Permite métricas e números de prova social sem penalizar o score de build")
     parser.add_argument("--markdown", action="store_true", help="Força o modo de pré-processamento de Markdown (protege código, isola tabelas/listas)")
     parser.add_argument("--view", type=str, help="Para arquivos HTML, restringe a análise à seção identificada por id=\"<view>\"")
+    parser.add_argument("--cadencia", action="store_true", help="Inclui métricas de cadência (variabilidade de frases) no relatório e no JSON")
 
     args = parser.parse_args()
 
@@ -501,6 +609,9 @@ def main():
         is_html=is_html
     )
 
+    if args.cadencia:
+        resultado["cadencia"] = analyze_cadence(conteudo, is_markdown=is_markdown)
+
     if args.json:
         print(json.dumps(resultado, ensure_ascii=False, indent=2))
     else:
@@ -520,6 +631,18 @@ def main():
                 print(f"   Trecho:  \"{v['trecho']}\"")
                 print(f"   Sugestão: {v['sugestao']}\n")
             print("-" * 65)
+
+        if args.cadencia:
+            cad = resultado["cadencia"]
+            print("\n--- Cadência de Frases ---")
+            if not cad["aplicavel"]:
+                print(f"Não aplicável ({cad['n_sentencas']} sentenças com 3+ palavras; mínimo: 8).")
+            else:
+                print(
+                    f"Sentenças: {cad['n_sentencas']} | Média: {cad['media']} | "
+                    f"Desvio: {cad['desvio']} | CV: {cad['cv']} | "
+                    f"Curta após longa: {cad['frase_curta_apos_longa']}"
+                )
 
     limite_score = 0 if args.fail_if_slop else args.max_score
     if resultado["score"] > limite_score:

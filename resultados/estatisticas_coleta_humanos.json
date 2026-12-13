@@ -1,0 +1,43 @@
+{
+  "total_avaliados": 552,
+  "aprovados_score_0": 536,
+  "descartados_score_maior_0": 16,
+  "taxa_descarte_pct": 2.9,
+  "por_bucket": {
+    "didatico_wiki": {
+      "total": 58,
+      "aprovados": 56,
+      "descartados": 2
+    },
+    "wikibooks": {
+      "total": 36,
+      "aprovados": 36,
+      "descartados": 0
+    },
+    "cronica": {
+      "total": 39,
+      "aprovados": 38,
+      "descartados": 1
+    },
+    "corporativo_didatico": {
+      "total": 80,
+      "aprovados": 80,
+      "descartados": 0
+    },
+    "jornalistico": {
+      "total": 38,
+      "aprovados": 37,
+      "descartados": 1
+    },
+    "didatico_lingua": {
+      "total": 239,
+      "aprovados": 227,
+      "descartados": 12
+    },
+    "juridico": {
+      "total": 62,
+      "aprovados": 62,
+      "descartados": 0
+    }
+  }
+}

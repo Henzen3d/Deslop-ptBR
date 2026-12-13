@@ -15,6 +15,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from detector_ptbr import (
     analyze_text,
+    analyze_cadence,
+    prose_paragraphs,
+    split_sentences,
     strip_code_blocks,
     normalise_typography,
     visible_text,
@@ -189,6 +192,69 @@ O código acima roda no servidor.
         )
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("entrada vazia", r.stderr.lower())
+
+    def test_cadence_markdown_and_abbreviations(self):
+        texto = (
+            "## Resultado do sprint\n\n"
+            "- Corrigido o login\n"
+            "- Deploy feito\n\n"
+            "O Sr. Silva aprovou a mudança no art. 14 do contrato. "
+            "Custou R$ 1.500,00 no total. Veja https://exemplo.com.br/a. Pronto."
+        )
+        paragrafos = prose_paragraphs(texto, is_markdown=True)
+        self.assertEqual(len(paragrafos), 1)
+        frases = split_sentences(paragrafos[0])
+        self.assertEqual(len(frases), 4)
+        self.assertEqual(frases[0], "O Sr. Silva aprovou a mudança no art. 14 do contrato.")
+        cad = analyze_cadence(texto, is_markdown=True)
+        self.assertFalse(cad["aplicavel"])
+        self.assertEqual(cad["n_sentencas"], 2)
+
+    def test_cadence_low_cv_vs_high_cv(self):
+        # 10 frases de 15 a 17 palavras (CV baixo)
+        f15 = "O servidor recebeu os pedidos da loja durante a tarde inteira sem registrar nenhuma falha."
+        f16 = "O operador verificou todos os registros do banco antes de encerrar o expediente na sexta."
+        f17 = "A equipe de suporte respondeu aos chamados abertos pelos clientes ainda na primeira hora da manhã."
+        texto_uniforme = " ".join([f15, f16, f17, f15, f16, f17, f15, f16, f17, f15])
+        cad_baixo = analyze_cadence(texto_uniforme)
+        self.assertTrue(cad_baixo["aplicavel"])
+        self.assertEqual(cad_baixo["n_sentencas"], 10)
+        self.assertLess(cad_baixo["cv"], 0.10)
+        self.assertFalse(cad_baixo["frase_curta_apos_longa"])
+
+        # 10 frases alternando 4 e 25 palavras (CV alto)
+        curta = "O sistema parou agora."
+        longa = (
+            "Quando o servidor principal atingiu o limite de conexões abertas durante a campanha de "
+            "sexta-feira o balanceador redirecionou o tráfego inteiro para a reserva secundária."
+        )
+        texto_variado = " ".join([longa, curta] * 5)
+        cad_alto = analyze_cadence(texto_variado)
+        self.assertTrue(cad_alto["aplicavel"])
+        self.assertEqual(cad_alto["n_sentencas"], 10)
+        self.assertGreater(cad_alto["cv"], 0.50)
+        self.assertTrue(cad_alto["frase_curta_apos_longa"])
+
+    def test_cli_cadencia_flag_compatibilidade(self):
+        import json
+        script_path = Path(__file__).parent.parent / "scripts" / "detector_ptbr.py"
+        texto = "O sistema respondeu rapido. Os erros sumiram depois do ajuste."
+        r_sem = subprocess.run(
+            [sys.executable, str(script_path), "--text", texto, "--json"],
+            capture_output=True, text=True, encoding="utf-8"
+        )
+        self.assertEqual(r_sem.returncode, 0)
+        d_sem = json.loads(r_sem.stdout)
+        self.assertNotIn("cadencia", d_sem)
+
+        r_com = subprocess.run(
+            [sys.executable, str(script_path), "--text", texto, "--json", "--cadencia"],
+            capture_output=True, text=True, encoding="utf-8"
+        )
+        self.assertEqual(r_com.returncode, 0)
+        d_com = json.loads(r_com.stdout)
+        self.assertIn("cadencia", d_com)
+        self.assertEqual(d_sem["score"], d_com["score"])
 
 
 if __name__ == "__main__":

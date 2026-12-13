@@ -10,3 +10,4 @@ Diretrizes para escrita, documentação e edição de prosa em Português do Bra
 - **Sem Aberturas Genéricas:** Delete *"No cenário atual..."*, *"Em um mundo cada vez mais conectado..."*. Vá direto ao ponto.
 - **Sem Clichês de Tradução:** Evite *"mergulhar em"* (*delve*), *"tapeçaria"* (*tapestry*), *"alavancar"* (*leverage*).
 - **Código e Formatação Técnica:** Mantenha blocos de código, identificadores e tabelas 100% inalterados.
+- **Perfis Contrastivos:** Consulte `references/06-exemplos-contrastivos-pre2021.md` ou passe `--perfil <slug>` ao `scripts/cleanse_ptbr.py` para orientar ritmo e registro sem inventar fatos.

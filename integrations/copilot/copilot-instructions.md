@@ -8,3 +8,4 @@ Ao sugerir ou revisar textos, documentações em Markdown ou mensagens de commit
 4. **Sem Emojis em Excesso:** Não coloque emojis decorativos em cabeçalhos Markdown (`# 🚀 Introdução`).
 5. **Sem Falsa Dramaticidade:** Evite construções como *"Não é apenas X, é Y"* ou revelações teatrais com dois-pontos.
 6. **Preservação de Código:** Nunca altere nomes de variáveis, imports, tabelas ou trechos de código em revisões de texto.
+7. **Perfis e Ritmo Pré-2021:** Para ajustar voz e cadência por gênero, consulte `references/06-exemplos-contrastivos-pre2021.md` ou execute `python scripts/cleanse_ptbr.py arquivo.md --perfil <slug>`.

@@ -1,0 +1,153 @@
+{
+  "modelo_rival_ab": "agnes/agnes-2.5-flash",
+  "timeout_segundos": 90,
+  "n_casos": 60,
+  "v1.1.0": {
+    "M1": 95.0,
+    "M2": 71.67,
+    "M3": 0.4733,
+    "M4": 46.67,
+    "M5": null,
+    "binoculars_medio": 1.011801
+  },
+  "v1.2.0": {
+    "M1": 100.0,
+    "M2": 95.0,
+    "M3": 0.4536,
+    "M4": 53.33,
+    "M5": null,
+    "binoculars_medio": 1.014314
+  },
+  "falhas_m2_v1.2.0": [
+    {
+      "id": "jornalistico-05",
+      "modo": "cleanse",
+      "ausentes": [
+        "Organização das Nações Unidas"
+      ],
+      "numeros_novos": []
+    },
+    {
+      "id": "rede_social-02",
+      "modo": "cleanse",
+      "ausentes": [
+        "verbo fazer"
+      ],
+      "numeros_novos": []
+    },
+    {
+      "id": "rede_social-05",
+      "modo": "cleanse",
+      "ausentes": [
+        "25 funcionários"
+      ],
+      "numeros_novos": []
+    }
+  ],
+  "abx_por_perfil": {
+    "cronica": {
+      "v1.2.0": 4,
+      "v1.1.0": 1
+    },
+    "jornalistico": {
+      "v1.2.0": 4,
+      "v1.1.0": 1
+    },
+    "corporativo_informal": {
+      "v1.2.0": 3,
+      "v1.1.0": 2
+    },
+    "didatico": {
+      "v1.2.0": 1,
+      "v1.1.0": 4
+    },
+    "rede_social": {
+      "v1.2.0": 1,
+      "v1.1.0": 4
+    },
+    "juridico_esclarecido": {
+      "v1.2.0": 3,
+      "v1.1.0": 2
+    }
+  },
+  "abx_nota": "M4 calculado por avaliacao estritamente cega com subagente independente (sem acesso a abx_chave.json ou rotulos). Copia em branco preservada em resultados/abx_v1.1.0_vs_v1.2.0.pendente_humano.csv para revisao do mantenedor.",
+  "auditoria_vazamento": {
+    "n_vazamentos": 0,
+    "ocorrencias": []
+  },
+  "calibracao_m5": {
+    "observador": "Qwen/Qwen2.5-1.5B",
+    "executor": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tau": 0.934955,
+    "auroc": 0.6065,
+    "disponivel": false,
+    "n_humanos": 36,
+    "n_llm": 42,
+    "media_humanos": 1.022355,
+    "media_llm": 1.006419
+  },
+  "calibracao_cadencia": {
+    "auroc": 0.9722,
+    "cv_humano_p25": 0.4732,
+    "cv_llm_p75": 0.2985,
+    "n_humanos": 210,
+    "n_llm": 205,
+    "media_cv_humano": 0.5919,
+    "media_cv_llm": 0.2552,
+    "decisao": "manter"
+  },
+  "coleta_humanos_pre2021": {
+    "total_avaliados": 552,
+    "aprovados_score_0": 536,
+    "descartados_score_maior_0": 16,
+    "taxa_descarte_pct": 2.9,
+    "por_bucket": {
+      "didatico_wiki": {
+        "total": 58,
+        "aprovados": 56,
+        "descartados": 2
+      },
+      "wikibooks": {
+        "total": 36,
+        "aprovados": 36,
+        "descartados": 0
+      },
+      "cronica": {
+        "total": 39,
+        "aprovados": 38,
+        "descartados": 1
+      },
+      "corporativo_didatico": {
+        "total": 80,
+        "aprovados": 80,
+        "descartados": 0
+      },
+      "jornalistico": {
+        "total": 38,
+        "aprovados": 37,
+        "descartados": 1
+      },
+      "didatico_lingua": {
+        "total": 239,
+        "aprovados": 227,
+        "descartados": 12
+      },
+      "juridico": {
+        "total": 62,
+        "aprovados": 62,
+        "descartados": 0
+      }
+    }
+  },
+  "portao_1": {
+    "requisitos_json": null,
+    "criterios_pronto_secao_5": {
+      "M2_100": false,
+      "M1_sem_queda": true,
+      "M4_maior_igual_70": false,
+      "zero_vazamento": true
+    },
+    "decisao_se_offline_false": "ENCERRAR / CORRIGIR_PROMPTS (M5 indisponivel com AUROC=0.6065 < 0.80; M2=95.0% < 100% e M4=53.33% < 70%)",
+    "decisao_se_offline_true": "CORRIGIR_PROMPTS_TRILHA_01 (M2=95.0% < 100% bloqueia avancar antes de estabilizar retencao factual 100% ou trava programatica)"
+  }
+}

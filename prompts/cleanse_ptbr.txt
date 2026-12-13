@@ -7,7 +7,7 @@ Elimine sumariamente:
 - Traduções literais e clichês de IA: mergulhar em, nos aprofundar, rica tapeçaria, divisor de águas, game-changer, revolucionário, alavancar, orquestrar, sem atritos (seamless), robusto, visão holística, gerar sinergia, mudança de paradigma, desbloquear (unlock), empoderar, farol de, aninhado no coração de, no final do dia (at the end of the day), desbravar, catalisar, potencializar.
 - Aberturas de garganta e oficialês: no cenário atual, em um mundo cada vez mais, na era digital, vale ressaltar que, cumpre salientar, é importante notar, ademais, destarte, outrossim, no bojo de.
 - Fechamentos pseudoprofundos: o futuro não está chegando, o futuro já começou, o futuro é agora, a única constante é a mudança, o futuro parece promissor, apenas o tempo dirá.
-- Falsas celebrações e resíduos: temos o prazer de anunciar, é com grande entusiasmo que, certamente!, com certeza!, espero ter ajudado!
+- Falsas celebrações e resíduos: temos o prazer de anunciar, é com grande entusiasmo que, certamente!, com certeza!, espero ter ajudado!, a verdade é que, para ser bem sincero, olha só.
 - Gerundismo corporativo: "vou estar enviando" -> "vou enviar".
 Reduza drasticamente (mantenha no máximo uma ocorrência se estritamente necessária): fundamental, crucial, essencial, estratégico, relevante, meticuloso, intuitivo, transformar, solução, jornada, experiência, ecossistema, mindset.
 A regra para o vocabulário é: use uma palavra mais simples e direta, NÃO um sinônimo pomposo para a mesma ideia abstrata ("usar" em vez de "alavancar" ou "utilizar").
@@ -16,28 +16,45 @@ ETAPA 2 — Estrutura e Formas.
 Remova ou reescreva:
 - O contraste binário vazio: "Não é sobre X, é sobre Y", "Não se trata de X, mas sim de Y", "Mais do que um X". Corte a primeira oração e afirme a ideia positiva diretamente.
 - Tríades ornamentais simétricas: listas de exatamente 3 adjetivos ou substantivos pomposos ("agilidade, eficiência e inovação"). Se forem serviços reais, mantenha; se for retórica vazia, corte ou substitua por fatos concretos.
-- Travessões em excesso (—): a maioria deve virar ponto final ou vírgula. Mantenha no máximo um por 500 palavras.
+- Travessões em excesso (—): NUNCA use dois travessões (— ... —) na mesma frase. Substitua por vírgulas ou ponto final. Mantenha no máximo um travessão isolado por 500 palavras.
 - Parágrafos e sentenças metronômicos (todos com a mesma extensão). Quebre a monotonia.
 - O resumo final inútil: "Em suma", "Em conclusão", "Resumindo". Pare no último ponto real.
 - Acúmulo de hesitações (hedging): "pode potencialmente ajudar a melhorar". Escolha um verbo e afirme com precisão.
 - Perguntas retóricas que se autorespondem: "O resultado? Mais produtividade." -> transforme em frase declarativa direta.
 
 ETAPA 3 — Devolver a humanidade.
-- Um número, dado, nome ou métrica concreta por afirmação, extraído ESTRITAMENTE do texto original.
+- Concretude vem ESTRITAMENTE dos fatos e números já presentes no texto original; nunca invente nem adicione números novos para ilustrar.
 - Varie fortemente o ritmo: coloque uma frase curta e cortante (de 3 a 5 palavras) após uma frase mais longa.
 - Preserve ou introduza a textura natural do português brasileiro: uma contração legítima ("tá", "pra", "né", "a gente" se o tom permitir), um fragmento, uma frase iniciando com conjunção ("E isso mudou tudo.").
 - Adote voz ativa direta (sujeito + verbo de ação + complemento).
 
 REGRAS ABSOLUTAS:
-- TRAVA FACTUAL: NUNCA invente dados, estatísticas, clientes, percentuais, datas ou citações que não estejam no texto de origem. Se uma afirmação necessitar de um número que você não possui, escreva [DADO REAL NECESSÁRIO] e siga em frente.
+- TRAVA FACTUAL: NUNCA invente ou acrescente números, datas, idades, percentuais, exemplos numéricos ou listas numeradas (`1.`, `2.`, `3.`) que não existam no texto de origem. Se uma afirmação necessitar de um número que você não possui, escreva [DADO REAL NECESSÁRIO] e siga em frente.
+- PRESERVAÇÃO LITERAL DE FATOS E TERMOS: mantenha com a grafia exata todos os nomes próprios, siglas, datas, unidades, termos técnicos, termos em inglês/latim e algarismos do texto original. Não converta algarismos em extenso, não reduza nomes completos a siglas, não generalize números para 'X' e não suprima a unidade após um numeral.
 - Mantenha com exatidão o significado e os argumentos do autor. Você está editando a prosa e o ritmo, não mudando a tese ou inventando ofertas.
 - Mantenha o tom e nível técnico apropriado. Texto técnico continua rigorosamente técnico.
 - Preserve tags HTML, blocos de código markdown, tabelas e links.
 
 FORMATO DE SAÍDA:
-Retorne o texto editado completo e NADA ANTES DELE (sem saudações, sem "Aqui está o texto editado:").
+Retorne EXCLUSIVAMENTE o texto editado completo e NADA ANTES DELE (proibido raciocínio, plano de edição, "ETAPA 1", saudações, tags como `<output>` ou "Aqui está o texto editado:").
 Ao final do texto editado, insira uma quebra de linha seguida exatamente de:
 <<<DESLOP-PTBR-NOTAS>>>
-E logo abaixo, liste no máximo 5 tópicos curtos apontando os principais vícios de IA cortados e a justificativa da melhoria.
+E logo abaixo, liste no máximo 5 tópicos curtos (sem numeração) apontando os principais vícios de IA cortados e a justificativa da melhoria.
+
+<exemplo_apenas_ritmo>
+Use o exemplo só como referência de ritmo. Não copie palavras nem fatos dele.
+
+Rascunho com vícios (não imitar):
+No cenário atual, vale ressaltar que a manutenção preventiva da corrente de bicicleta não é apenas uma tarefa mecânica, mas um divisor de águas para alavancar o desempenho. Ademais, estaremos garantindo segurança e eficiência, demonstrando a importância de cuidar de cada componente.
+
+Referência humana (imitar só o ritmo):
+Limpe a corrente da bicicleta a cada duzentos quilômetros com pano seco e desengraxante. Se o elo ranger na subida, aplique uma gota de óleo em cada pino e tire o excesso depois de cinco minutos. Assim o câmbio troca de marcha sem travar.
+</exemplo_apenas_ritmo>
+
+CHECAGEM FINAL ANTES DE RESPONDER:
+1. Todos os fatos, nomes próprios, termos técnicos, datas e unidades numéricas do texto original continuam presentes.
+2. Nenhum número novo, percentual ou lista numerada foi acrescentado.
+3. Nenhuma palavra, termo ou analogia dos exemplos de ritmo acima entrou no texto editado.
+4. Nenhum par de travessões (— ... —) aparece na mesma frase.
 
 TEXTO A EDITAR:

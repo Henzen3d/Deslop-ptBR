@@ -8,5 +8,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 .venv/
+.venv-ml/
 env/
 venv/

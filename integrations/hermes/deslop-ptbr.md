@@ -12,7 +12,7 @@ triggers:
 
 Quando este comando ou gatilho for acionado:
 
-1. Leia `references/01-contrato-editorial.md` e `references/02-padroes-ptbr.md`.
+1. Leia `references/01-contrato-editorial.md`, `references/02-padroes-ptbr.md` e `references/06-exemplos-contrastivos-pre2021.md` (ou use `python scripts/cleanse_ptbr.py rascunho.md --perfil <slug>` quando o perfil for especificado).
 2. Garanta a **Trava Factual Canônica**: preserve fatos, dados, códigos e nomes. Jamais alucine relatos pessoais.
 3. Elimine gerundismos (*"vou estar enviando"*), orações conclusivas em gerúndio (*"..., demonstrando..."*), arcaísmos (*"ademais"*, *"outrossim"*), aberturas genéricas (*"No cenário atual..."*) e falsos amigos de tradução (*"mergulhar em"*, *"tapeçaria"*).
 4. Em modo de edição, devolva apenas o texto final corrigido e um resumo breve das alterações.

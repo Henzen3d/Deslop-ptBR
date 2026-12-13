@@ -1,0 +1,11 @@
+{
+  "observador": "Qwen/Qwen2.5-1.5B",
+  "executor": "Qwen/Qwen2.5-1.5B-Instruct",
+  "tau": 0.934955,
+  "auroc": 0.6065,
+  "disponivel": false,
+  "n_humanos": 36,
+  "n_llm": 42,
+  "media_humanos": 1.022355,
+  "media_llm": 1.006419
+}

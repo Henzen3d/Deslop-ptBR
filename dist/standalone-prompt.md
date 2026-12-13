@@ -51,4 +51,5 @@ Ao editar ou gerar qualquer texto em PT-BR, você deve seguir rigorosamente as r
 ## 5. Formato de Entrega
 - Ao pedir para editar um rascunho: Entregue o texto revisado limpo e, se útil, uma breve seção "O que mudou" com os principais vícios cortados.
 - Ao pedir para auditar/detectar: Liste as violações encontradas com a citação exata e a sugestão de correção sem reescrever o texto completo.
+- Se estiver usando o repositório local, consulte `references/06-exemplos-contrastivos-pre2021.md` ou execute `python scripts/cleanse_ptbr.py rascunho.md --perfil <slug>` para injetar o par contrastivo pré-2021 do perfil escolhido. Em APIs que aceitam amostragem, prefira `temperature` entre 0,75 e 0,90 e `frequency_penalty <= 0.2`.
 ```
